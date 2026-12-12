@@ -17,7 +17,9 @@ export default defineConfig({
         name: 'Holding Pattern',
         short_name: 'Holding',
         description: 'Offline puzzles and short drills for the mind.',
-        start_url: './',
+        // ?raw=1: the artifact store sends a bare page navigation to its viewer frame.
+        // Harmless on any other host.
+        start_url: './index.html?raw=1',
         scope: './',
         display: 'standalone',
         orientation: 'portrait',
