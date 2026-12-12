@@ -62,6 +62,7 @@ interface GameModule {
   kind: GameKind
   description: string     // one line for the games list
   howTo: string           // plain text; blank line between paragraphs
+  howToFigures?: HowToFigure[]   // pictures shown above the howTo text; see "How-to pictures"
   Component: FunctionComponent<GameProps>
 }
 
@@ -195,7 +196,30 @@ One localStorage key, `holding-pattern:v1`, holding `{ version, results, levels,
 - `Button` (`variant` primary | secondary | ghost, `size` md 48px | sm 44px, `block`, `active` for toggles), `IconButton` (44px square, requires `label`).
 - `NumberPad({ keys, columns, onPress })`: keys are `{ key, label?, badge?, disabled?, tone?, ariaLabel? }`; fires on pointerdown for speed. `phoneKeys({ enter? })` gives 1-9 / back 0 enter.
 - `SquareGrid({ size, renderCell, class?, label? })`: n x n board that fills the largest square fitting its container (container query units). Its wrapper `.sqgrid-fit` is `flex: 1`; give the parent a definite height.
-- `Timer({ ms })`, `Sheet({ open, title, onClose })`, `HowToSheet`, `HowToText`, `ResultView`, and stroke icons in `icons.tsx`.
+- `Timer({ ms })`, `Sheet({ open, title, onClose })`, `HowToSheet`, `HowToText`, `HowToFigures`, `ResultView`, and stroke icons in `icons.tsx`.
+
+### How-to pictures
+A game explains its rule with small worked examples, not only text. Put them in `src/games/<id>/howto.tsx` and pass them as `howToFigures`:
+
+```tsx
+import type { HowToFigure } from '../../lib/types'
+
+function RunSum() {
+  return (
+    <svg class="hf" viewBox="0 0 320 96" role="img" aria-label="A clue of 4 with a run holding 1 and 3">
+      <rect class="hf-cell" x="136" y="24" width="48" height="48" />
+      <text class="hf-text" x="160" y="48" font-size="22">1</text>
+    </svg>
+  )
+}
+export const figures: HowToFigure[] = [{ Figure: RunSum, caption: 'The clue is the sum of the white cells in its run.' }]
+```
+
+- One rule per picture, 1 to 3 pictures per game, the core rule first. Draw the game's own board, with an example that is correct.
+- Inline SVG, `viewBox` about 320 wide, text `font-size` 11 or more, `role="img"` and an `aria-label`. Static: no animation or state.
+- Colour only through the shared classes in `ui.css` (section "How-to pictures"): cells `.hf-cell -soft -hi -on -ink -bad`, lines `.hf-frame .hf-line .hf-line-accent .hf-line-soft .hf-dash .hf-dot`, text `.hf-text -soft -accent -on -bad -ok`, marks `.hf-ok .hf-bad`. They follow light and dark by themselves.
+- Words stay out of the SVG; the caption carries the sentence.
+- Check them with `node scripts/howto-shots.mjs http://localhost:<port>/ <out-dir> [gameId ...]` against a running `npx vite --port <port>`. It writes one PNG of the how-to sheet per game, light and dark.
 
 ### `theme.css` tokens
 `--bg --surface --surface-2 --surface-3 --ink --ink-2 --ink-3 --line --line-strong --accent --accent-ink --accent-soft --accent-softer --ok --danger --danger-soft`, category colours `--cat-logic` ... `--cat-words` (and `--cat-color` under any `[data-cat]`), `--font --font-num --radius --radius-sm --gap --pad --tap --bar-h`, safe areas `--safe-top/bottom/left/right`. Dark values switch automatically with `prefers-color-scheme`.
