@@ -23,7 +23,6 @@
   min-height: 0;
   display: flex;
   padding: 8px 6px;
-  max-height: 460px;
 }
 .nb-grid {
   gap: 8px;

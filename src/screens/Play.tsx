@@ -260,7 +260,15 @@ function Result({ setup, day, outcome }: { setup: Setup; day: string; outcome: {
   const { game, run, level, home } = setup
   const { result, rec } = outcome
   const session = getState().daily[day]
-  const nextSlot = run.mode === 'daily' ? session?.slots.findIndex((s) => !s.done) ?? -1 : -1
+  // The next unfinished slot after this one (wrapping), so drills follow each other.
+  let nextSlot = -1
+  if (run.mode === 'daily' && session) {
+    const n = session.slots.length
+    for (let k = 1; k < n && nextSlot < 0; k++) {
+      const j = (run.slot + k) % n
+      if (!session.slots[j].done) nextSlot = j
+    }
+  }
   const nextGame = nextSlot >= 0 ? getGame(session!.slots[nextSlot].gameId) : undefined
   const note =
     rec.change === 1

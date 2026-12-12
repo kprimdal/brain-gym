@@ -24,7 +24,7 @@ export function Stats() {
       <section class="card stat-days">
         <div>
           <span class="big" data-testid="days-total">{daysPlayed(state.results)}</span>
-          <span class="muted">days played</span>
+          <span class="muted">{daysPlayed(state.results) === 1 ? 'day' : 'days'} played</span>
         </div>
         <div>
           <span class="big">{daysPlayed(state.results, today, 30)}</span>
@@ -46,8 +46,10 @@ export function Stats() {
             {CATEGORIES.map((c) => (
               <tr key={c} data-cat={c}>
                 <th scope="row">
-                  <span class="cat-dot" /> {CATEGORY_LABEL[c]}
-                  <span class="bar" style={{ width: `${(m30[c] / max) * 100}%` }} aria-hidden="true" />
+                  <span class="stat-cat">
+                    <span class="cat-dot" /> {CATEGORY_LABEL[c]}
+                    <span class="bar" style={{ width: `${(m30[c] / max) * 100}%` }} aria-hidden="true" />
+                  </span>
                 </th>
                 <td class="num">{fmt(m7[c])}</td>
                 <td class="num">{fmt(m30[c])}</td>

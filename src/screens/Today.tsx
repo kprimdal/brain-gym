@@ -65,7 +65,7 @@ export function Today() {
           )
         })}
       </ol>
-      {!allDone && slots.length > 0 && (
+      {slots.some((_, i) => canSwap(slots, i, GAMES)) && (
         <p class="footnote">Each can be swapped once a day for another of the same kind.</p>
       )}
     </div>

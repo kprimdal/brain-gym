@@ -3,8 +3,15 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 8px;
   padding: 4px 10px 10px;
+}
+
+/* Board, tools and pad stay together as one block, centred; the board shrinks first on short screens. */
+.sd .sqgrid-fit {
+  flex: 0 1 auto;
+  aspect-ratio: 1;
 }
 
 .sd-status {

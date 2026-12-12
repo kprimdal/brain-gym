@@ -7,8 +7,9 @@ import { getState, resetStorage, updateState } from './storage'
 const sudoku = () => getGame('sudoku')!
 
 describe('registry', () => {
-  it('discovers the phase 1 games', () => {
-    expect(GAMES.map((g) => g.id).sort()).toEqual(['arithmetic', 'nback', 'sudoku'])
+  it('discovers the phase 1 games (and any added later)', () => {
+    expect(GAMES.map((g) => g.id)).toEqual(expect.arrayContaining(['arithmetic', 'nback', 'sudoku']))
+    for (const g of GAMES) expect(g.howTo.length).toBeGreaterThan(20)
   })
 
   it('rejects modules whose id does not match the folder or that are incomplete', () => {
@@ -30,8 +31,10 @@ describe('progress', () => {
     const a = ensureDailySession('2026-12-12')
     const b = ensureDailySession('2026-12-12')
     expect(a).toEqual(b)
-    expect(a.slots.map((s) => s.gameId)).toEqual(['sudoku', expect.any(String), expect.any(String)])
-    expect(swapDaily('2026-12-12', 0)).toBe(false)
+    expect(a.slots.map((s) => s.kind)).toEqual(['long', 'drill', 'drill'])
+    const longs = GAMES.filter((g) => g.kind === 'long').length
+    expect(swapDaily('2026-12-12', 0)).toBe(longs > 1)
+    expect(swapDaily('2026-12-12', 0)).toBe(false) // only once
   })
 
   it('records a result, marks the slot done and clears saved progress', () => {
