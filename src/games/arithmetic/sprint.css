@@ -1,0 +1,87 @@
+.ar {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px 12px;
+  gap: 8px;
+}
+.ar-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ar-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.ar-progress span {
+  display: block;
+  height: 100%;
+  background: var(--cat-color, var(--accent));
+  transform-origin: left center;
+  transition: transform 100ms linear;
+}
+.ar-counts {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.ar-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.ar-problem {
+  font-family: var(--font-num);
+  font-size: clamp(2rem, 11vw, 3.2rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.ar-answer {
+  min-width: 4ch;
+  padding: 2px 12px 4px;
+  border-bottom: 2px solid var(--line-strong);
+  font-family: var(--font-num);
+  font-size: clamp(1.8rem, 9vw, 2.6rem);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink);
+  transition: color 120ms, border-color 120ms;
+}
+.ar-answer.is-wrong {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.ar-answer.is-ok {
+  border-color: var(--ok);
+}
+.ar-hint {
+  min-height: 1.4em;
+  color: var(--ink-2);
+  font-family: var(--font-num);
+}
+.ar-pad {
+  flex: none;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.ar-pad .pad-key {
+  min-height: 58px;
+}
+@media (max-height: 680px) {
+  .ar-pad .pad-key {
+    min-height: 52px;
+  }
+}

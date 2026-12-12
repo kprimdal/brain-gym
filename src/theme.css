@@ -1,0 +1,157 @@
+/* Shared design tokens and base styles. Games put their own CSS next to their code
+   and should only use these custom properties for colour, spacing and type. */
+
+:root {
+  color-scheme: light dark;
+
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-num: ui-rounded, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --bg: #f4f2ed;
+  --surface: #fcfbf8;
+  --surface-2: #ebe8e1;
+  --surface-3: #dfdbd2;
+  --ink: #1c1f23;
+  --ink-2: #5a5f67;
+  --ink-3: #8b9097;
+  --line: #d8d4cb;
+  --line-strong: #8f8a80;
+  --accent: #2c5f66;
+  --accent-ink: #ffffff;
+  --accent-soft: #d9e6e5;
+  --accent-softer: #e9f0ef;
+  --ok: #3b7a51;
+  --danger: #b0443a;
+  --danger-soft: #f5dfdb;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 16px rgb(0 0 0 / 0.06);
+  --scrim: rgb(20 22 25 / 0.35);
+
+  --cat-logic: #56649f;
+  --cat-numbers: #a8742c;
+  --cat-memory: #2d827b;
+  --cat-spatial: #66883b;
+  --cat-words: #9d5272;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --gap: 12px;
+  --pad: 16px;
+  --tap: 48px; /* default control height; never below 44px */
+  --bar-h: 52px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141619;
+    --surface: #1c1f23;
+    --surface-2: #252930;
+    --surface-3: #30353d;
+    --ink: #e8e5de;
+    --ink-2: #a3a8b0;
+    --ink-3: #737881;
+    --line: #2e333a;
+    --line-strong: #6b717a;
+    --accent: #84b8ba;
+    --accent-ink: #0e1a1b;
+    --accent-soft: #22393b;
+    --accent-softer: #1b2b2d;
+    --ok: #7dbb8f;
+    --danger: #e0786c;
+    --danger-soft: #3d2522;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+    --scrim: rgb(0 0 0 / 0.55);
+
+    --cat-logic: #98a5dc;
+    --cat-numbers: #d8a862;
+    --cat-memory: #6cc2b9;
+    --cat-spatial: #a3c47a;
+    --cat-words: #d48fae;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100dvh;
+  /* No double-tap zoom anywhere; pinch zoom stays available outside games. */
+  touch-action: manipulation;
+}
+
+#app {
+  min-height: 100dvh;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.cat-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cat-color, var(--ink-3));
+  flex: none;
+}
+
+[data-cat='logic'] { --cat-color: var(--cat-logic); }
+[data-cat='numbers'] { --cat-color: var(--cat-numbers); }
+[data-cat='memory'] { --cat-color: var(--cat-memory); }
+[data-cat='spatial'] { --cat-color: var(--cat-spatial); }
+[data-cat='words'] { --cat-color: var(--cat-words); }
