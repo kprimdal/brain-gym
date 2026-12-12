@@ -1,0 +1,142 @@
+.sn {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 10px 10px;
+}
+.sn-status {
+  flex: none;
+  min-height: 1.3em;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  text-align: center;
+}
+.sn-fit {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sn-board {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: visible;
+}
+.sn-bed {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.sn-hole {
+  fill: var(--surface-2);
+}
+.sn-piece rect {
+  stroke: color-mix(in srgb, var(--ink) 18%, transparent);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+/* Strokes stay the same on screen whatever the board size. */
+.sn-outline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2px;
+  stroke-linecap: square;
+  vector-effect: non-scaling-stroke;
+}
+.sn-slot .sn-outline {
+  stroke-width: 1.5px;
+}
+.sn-board .sn-piece {
+  cursor: grab;
+}
+.sn-piece.is-sel .sn-outline {
+  stroke: var(--accent);
+  stroke-width: 3px;
+}
+.sn-piece.is-lifted {
+  opacity: 0.25;
+}
+.sn-ghost rect {
+  stroke-width: 2px;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+.sn-ghost.is-ok rect {
+  fill: color-mix(in srgb, var(--ok) 25%, transparent);
+  stroke: var(--ok);
+}
+.sn-ghost.is-bad rect {
+  fill: var(--danger-soft);
+  stroke: var(--danger);
+}
+
+.sn-tools {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.sn-tools .btn {
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  padding-left: 4px;
+  padding-right: 4px;
+  gap: 5px;
+}
+
+.sn-tray {
+  flex: none;
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.sn-slot {
+  aspect-ratio: 1;
+  min-height: 44px;
+  max-height: 96px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.sn-slot svg {
+  display: block;
+  overflow: visible;
+}
+.sn-slot.is-empty {
+  background: transparent;
+  border: 1px dashed var(--line);
+  cursor: default;
+}
+.sn-slot.is-sel {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.sn-drag {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.25));
+}
+.sn-drag svg {
+  display: block;
+  overflow: visible;
+}

@@ -1,0 +1,113 @@
+.fn {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 8px 10px;
+}
+.fn-status {
+  flex: none;
+  min-height: 1.3em;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  text-align: center;
+}
+.fn-fit {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fn-board {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+.fn-bg {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 0.02;
+}
+.fn-guide {
+  stroke: var(--line);
+  stroke-width: 0.025;
+}
+.fn-dot {
+  fill: var(--ink);
+}
+.fn-num {
+  fill: var(--ink);
+  font-family: var(--font-num);
+  font-size: 0.56px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.fn-num.is-done {
+  fill: var(--ink-3);
+  font-weight: 500;
+}
+.fn-num.is-over {
+  fill: var(--danger);
+}
+.fn-line {
+  stroke: var(--cat-color, var(--accent));
+  stroke-width: 0.13;
+  stroke-linecap: round;
+}
+.fn-line.is-wrong {
+  stroke: var(--danger);
+}
+.fn-cross {
+  stroke: var(--ink-3);
+  stroke-width: 0.045;
+  stroke-linecap: round;
+  fill: none;
+}
+.fn-cross.is-wrong {
+  stroke: var(--danger);
+}
+
+.fn-tools {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.fn-tools .btn {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.fn-tools .btn.is-active {
+  color: var(--ink);
+}
+
+.fn-generating {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--ink-2);
+}
+.fn-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  animation: fn-spin 0.9s linear infinite;
+}
+@keyframes fn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
