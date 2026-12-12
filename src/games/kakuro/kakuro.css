@@ -1,0 +1,183 @@
+.kk {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 10px 10px;
+}
+
+.kk .sqgrid-fit {
+  flex: 0 1 auto;
+  aspect-ratio: 1;
+}
+
+.kk-status {
+  flex: none;
+  min-height: 1.3em;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kk-status.is-warn {
+  color: var(--danger);
+}
+
+.kk-grid {
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--line-strong);
+}
+
+.kk-cell,
+.kk-block {
+  --cell: calc(min(100cqw, 100cqh) / var(--n));
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.kk-block {
+  background: var(--surface-3);
+}
+.kk-clue {
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.6px), var(--line-strong) 50%, transparent calc(50% + 0.6px)),
+    var(--surface-2);
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-size: max(10px, calc(var(--cell) * 0.3));
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.kk-ac,
+.kk-dn {
+  position: absolute;
+  line-height: 1;
+}
+.kk-ac {
+  top: 12%;
+  right: 10%;
+}
+.kk-dn {
+  bottom: 10%;
+  left: 10%;
+}
+.kk-ac.is-hot,
+.kk-dn.is-hot {
+  color: var(--accent);
+}
+
+.kk-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: var(--surface);
+  font-family: var(--font-num);
+  font-size: calc(var(--cell) * 0.55);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--accent);
+  cursor: pointer;
+  touch-action: none;
+}
+.kk-cell.is-peer {
+  background: var(--accent-softer);
+}
+.kk-cell.is-same {
+  background: var(--accent-soft);
+}
+.kk-cell.is-sel {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.kk-cell.is-clash {
+  color: var(--danger);
+}
+.kk-cell.is-wrong {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.kk-cell.is-wrong.is-sel {
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+.kk-notes {
+  position: absolute;
+  inset: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  font-size: calc(var(--cell) * 0.23);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.kk-notes span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kk-tools {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.kk-tools .btn {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.kk-tools .btn.is-active {
+  color: var(--ink);
+}
+
+.kk-pad {
+  flex: none;
+}
+.kk-pad .pad-key {
+  min-height: 50px;
+}
+.is-notes .kk-pad .pad-key:not(.pad-muted) {
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  border-style: dashed;
+}
+
+.kk-generating {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--ink-2);
+}
+.kk-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  animation: kk-spin 0.9s linear infinite;
+}
+@keyframes kk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-height: 760px) {
+  .kk-pad .pad-key {
+    min-height: 56px;
+  }
+}

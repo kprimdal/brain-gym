@@ -1,0 +1,244 @@
+.ks {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 10px 10px;
+}
+
+.ks .sqgrid-fit {
+  flex: 0 1 auto;
+  aspect-ratio: 1;
+}
+
+.ks-status {
+  flex: none;
+  min-height: 1.3em;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ks-status.is-warn {
+  color: var(--danger);
+}
+
+.ks-grid {
+  border: 2px solid var(--line-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.ks-cell {
+  --cell: calc(min(100cqw, 100cqh) / 9);
+  --ks-dash: color-mix(in srgb, var(--ink-2) 75%, transparent);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-num);
+  font-size: calc(var(--cell) * 0.52);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--accent);
+  cursor: pointer;
+  min-width: 0;
+  min-height: 0;
+  touch-action: none;
+}
+/* Neighbouring cages get different tints of the category colour. */
+.ks-c1 {
+  background: color-mix(in srgb, var(--cat-color) 9%, var(--surface));
+}
+.ks-c2 {
+  background: color-mix(in srgb, var(--cat-color) 16%, var(--surface));
+}
+.ks-c3 {
+  background: color-mix(in srgb, var(--ok) 9%, var(--surface));
+}
+.ks-cell:nth-child(9n) {
+  border-right: none;
+}
+.ks-cell:nth-child(n + 73) {
+  border-bottom: none;
+}
+.ks-cell.br {
+  border-right: 2px solid var(--line-strong);
+}
+.ks-cell.bb {
+  border-bottom: 2px solid var(--line-strong);
+}
+
+/* Cage outline: dashed on the sides where the cage ends, open towards cage-mates. */
+.ks-cage {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  pointer-events: none;
+}
+.ks-cage.t {
+  top: 3px;
+  border-top: 1.5px dashed var(--ks-dash);
+}
+.ks-cage.r {
+  right: 3px;
+  border-right: 1.5px dashed var(--ks-dash);
+}
+.ks-cage.b {
+  bottom: 3px;
+  border-bottom: 1.5px dashed var(--ks-dash);
+}
+.ks-cage.l {
+  left: 3px;
+  border-left: 1.5px dashed var(--ks-dash);
+}
+.ks-cell.is-cage,
+.ks-cell.is-sel {
+  --ks-dash: var(--accent);
+}
+
+.ks-sum {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  z-index: 1;
+  padding: 0 2px 1px 1px;
+  border-radius: 0 0 3px 0;
+  /* Same colour as the cell (tint plus highlight wash), hiding the dashes behind the number. */
+  background-color: inherit;
+  background-image: linear-gradient(var(--ks-wash), var(--ks-wash));
+  font-family: var(--font);
+  font-size: max(9px, calc(var(--cell) * 0.24));
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.ks-value {
+  position: relative;
+  z-index: 1;
+}
+
+.ks-cell.is-given {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ks-cell {
+  --ks-wash: transparent;
+  box-shadow: inset 0 0 0 100px var(--ks-wash);
+}
+/* Highlights are a wash over the cage tint, so the cage colour stays readable. */
+.ks-cell.is-peer {
+  --ks-wash: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.ks-cell.is-cage {
+  --ks-wash: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.ks-cell.is-same {
+  --ks-wash: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.ks-cell.is-sel {
+  --ks-wash: color-mix(in srgb, var(--accent) 24%, transparent);
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    inset 0 0 0 100px var(--ks-wash);
+}
+.ks-cell.is-wrong {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.ks-cell.is-wrong.is-sel {
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+
+.ks-notes {
+  position: absolute;
+  inset: 4px 3px 3px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  font-size: calc(var(--cell) * 0.22);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.has-sum .ks-notes {
+  inset: calc(var(--cell) * 0.26) 3px 3px calc(var(--cell) * 0.12);
+}
+.ks-notes span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ks-notes .is-hl {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ks-tools {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.ks-tools .btn {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.ks-tools .btn.is-active {
+  color: var(--ink);
+}
+
+.ks-pad {
+  flex: none;
+}
+.ks-pad .pad-key {
+  min-height: 50px;
+}
+.is-notes .ks-pad .pad-key:not(.pad-muted) {
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  border-style: dashed;
+}
+
+.ks-generating {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--ink-2);
+}
+.ks-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  animation: ks-spin 0.9s linear infinite;
+}
+@keyframes ks-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-height: 760px) {
+  .ks-pad .pad-key {
+    min-height: 56px;
+  }
+}
