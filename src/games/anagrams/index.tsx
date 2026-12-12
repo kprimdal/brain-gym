@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { Anagrams } from './Anagrams'
 
 export default defineGame({
@@ -12,5 +13,6 @@ export default defineGame({
 Shuffle moves the tiles around, which often shakes the answer loose. Skip shows the word and moves on.
 
 You have two minutes. The score weighs how many you solve against a target for the level, and skips count against you. Higher levels bring longer and less common words.`,
+  howToFigures: figures,
   Component: Anagrams,
 })

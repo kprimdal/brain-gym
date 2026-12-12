@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { DigitSpan } from './DigitSpan'
 
 export default defineGame({
@@ -14,5 +15,6 @@ When they stop, type them in reverse order, last digit first, and tap OK. You ca
 Get one right and the next sequence is one digit longer. Miss, and you get one more try at that length; two misses in a row end the round. Higher levels start longer and show the digits faster.
 
 The score compares your longest span with the level's target, with part credit for how far you got on the next length. Visual only, no sound.`,
+  howToFigures: figures,
   Component: DigitSpan,
 })

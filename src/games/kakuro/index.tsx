@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { Kakuro } from './Kakuro'
 
 export default defineGame({
@@ -14,5 +15,6 @@ A grey clue cell gives the sum of the run that starts next to it: the number abo
 Tap a cell, then a digit. The line above the grid shows the selected cell's runs and what is left of their sums. Notes pencil in candidates; Check shows wrong digits, and each one shown counts as a mistake. Repeated digits in a run turn red on their own.
 
 Small and large sums have few ways to be made, so start there. Grids grow with the level. Every puzzle has one solution; progress is saved on every move.`,
+  howToFigures: figures,
   Component: Kakuro,
 })

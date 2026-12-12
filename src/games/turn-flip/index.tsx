@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { TurnFlip } from './TurnFlip'
 
 export default defineGame({
@@ -14,5 +15,6 @@ Tap Same if you could turn the left figure until it matches. Tap Mirror if you w
 90 seconds. Early levels use flat shapes; later levels use figures built from cubes that turn in space.
 
 The score counts right answers minus wrong ones against a target for the level, so guessing does not help. On a keyboard, S and M (or the arrow keys) also work.`,
+  howToFigures: figures,
   Component: TurnFlip,
 })

@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { NBack } from './NBack'
 
 export default defineGame({
@@ -14,5 +15,6 @@ Tap Match when the square is in the same place as it was n steps earlier. At lev
 About a third of the steps are matches. Correct matches score, taps on non-matches cost the same amount. No sound, visual only.
 
 On a keyboard, the space bar also works.`,
+  howToFigures: figures,
   Component: NBack,
 })

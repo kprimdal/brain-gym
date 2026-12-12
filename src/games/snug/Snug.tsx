@@ -40,7 +40,7 @@ function outline(cells: readonly XY[], ox = 0, oy = 0): string {
   return d
 }
 
-function PieceShape({ cells, i, ox = 0, oy = 0, cls = '' }: { cells: XY[]; i: number; ox?: number; oy?: number; cls?: string }) {
+export function PieceShape({ cells, i, ox = 0, oy = 0, cls = '' }: { cells: XY[]; i: number; ox?: number; oy?: number; cls?: string }) {
   return (
     <g class={`sn-piece ${cls}`} data-piece={i}>
       {cells.map(([x, y]) => (

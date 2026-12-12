@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { TargetNumber } from './TargetNumber'
 
 export default defineGame({
@@ -14,5 +15,6 @@ Tap a number, an operation, then a second number. The two are replaced by the re
 Undo steps back one move, Reset starts the target over. Done stops early and scores the closest number on the board.
 
 Every target can be reached exactly. Exact scores in full; a near miss scores part. Each target has its own time limit, and when it runs out the closest number counts.`,
+  howToFigures: figures,
   Component: TargetNumber,
 })

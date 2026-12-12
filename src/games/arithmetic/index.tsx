@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { Sprint } from './Sprint'
 
 export default defineGame({
@@ -14,5 +15,6 @@ Type the answer on the keypad. It is checked as soon as you have typed as many d
 Chains follow the usual order: × and ÷ before + and −. All answers are whole numbers, never negative.
 
 The score weighs how many you got right against a target for the level, and your accuracy.`,
+  howToFigures: figures,
   Component: Sprint,
 })

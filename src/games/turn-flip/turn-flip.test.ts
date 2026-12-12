@@ -113,3 +113,10 @@ function checkTrial3(t: Trial3D, cells: number, verticalOnly: boolean) {
     expect(keys).toContain(r)
   }
 }
+
+describe('how-to picture', () => {
+  it('uses a figure whose mirror image is never a turn of it', async () => {
+    const { EXAMPLE } = await import('./howto')
+    expect(isAsymmetric2(EXAMPLE)).toBe(true)
+  })
+})

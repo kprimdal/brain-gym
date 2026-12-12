@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { Spanish } from './Spanish'
 
 export default defineGame({
@@ -14,5 +15,6 @@ Level 1 shows Spanish and asks for the English. Next comes English to Spanish, a
 Words you get wrong come back next round; words you know well come back less and less often.
 
 Score is the share you got right.`,
+  howToFigures: figures,
   Component: Spanish,
 })

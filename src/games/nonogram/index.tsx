@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { Nonogram } from './Nonogram'
 
 export default defineGame({
@@ -14,5 +15,6 @@ In Fill mode, tap a cell to shade it, or drag along a row or column to shade sev
 A clue turns grey when its line matches. Check shows wrong cells, and each one shown counts as a mistake. On the big grids, Zoom shows part of the picture at a time; tap the small map to move around.
 
 Every puzzle has one solution, and up to level 4 you never need to guess. Progress is saved after every stroke.`,
+  howToFigures: figures,
   Component: Nonogram,
 })

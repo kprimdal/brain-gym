@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { Sudoku } from './Sudoku'
 
 export default defineGame({
@@ -14,5 +15,6 @@ Tap a cell, then a digit. Turn on Notes to pencil in candidates instead. Placing
 Undo steps back, erase clears a cell. Check shows wrong digits in red, but every wrong digit shown counts as a mistake.
 
 Every puzzle has one solution and can be solved by reasoning alone. Your progress is saved on every move.`,
+  howToFigures: figures,
   Component: Sudoku,
 })

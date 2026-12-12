@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { Estimation } from './Estimation'
 
 export default defineGame({
@@ -11,8 +12,7 @@ export default defineGame({
 
 Type your estimate and tap Submit. The 000 key saves typing on big numbers. If time runs out, whatever you have typed counts.
 
-An estimate within the level's margin scores in full; the margin is shown at the top. Further off scores less, down to nothing at three times the margin.
-
-Some questions show two quantities. Tap the larger one.`,
+An estimate within the level's margin scores in full; the margin is shown at the top. Further off scores less, down to nothing at three times the margin.`,
+  howToFigures: figures,
   Component: Estimation,
 })

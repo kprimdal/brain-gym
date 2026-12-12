@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { Snug } from './Snug'
 
 export default defineGame({
@@ -14,5 +15,6 @@ Drag a piece onto the board; it snaps to the grid. On a phone the piece floats a
 Tap a piece to turn it a quarter. Hold it to flip it over, or use the Turn and Flip buttons for the piece you last touched.
 
 Drag a placed piece to move it, or drag it off the board to put it back. Bigger levels have more pieces on a bigger board. Your progress is saved on every move.`,
+  howToFigures: figures,
   Component: Snug,
 })

@@ -1,4 +1,5 @@
 import { defineGame } from '../../lib/registry'
+import { figures } from './howto'
 import { Fence } from './Fence'
 
 export default defineGame({
@@ -16,5 +17,6 @@ Tap an edge to draw a line, tap again to mark it with a cross (no line here), an
 Numbers fade once they have the right count and turn red if they have too many. Check shows wrong marks in red, but each one shown counts as a mistake.
 
 Every puzzle has exactly one solution. Your progress is saved on every move.`,
+  howToFigures: figures,
   Component: Fence,
 })
