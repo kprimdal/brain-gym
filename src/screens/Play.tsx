@@ -198,7 +198,7 @@ function PlayRun({ setup, day }: { setup: Setup; day: string }) {
             </Button>
           </div>
         </div>
-        <HowToSheet open={howTo} title={game.name} text={game.howTo} onClose={closeHowTo} />
+        <HowToSheet open={howTo} title={game.name} text={game.howTo} figures={game.howToFigures} onClose={closeHowTo} />
       </div>
     )
   }
@@ -251,7 +251,7 @@ function PlayRun({ setup, day }: { setup: Setup; day: string }) {
           </Button>
         )}
       </Sheet>
-      <HowToSheet open={howTo} title={game.name} text={game.howTo} onClose={closeHowTo} />
+      <HowToSheet open={howTo} title={game.name} text={game.howTo} figures={game.howToFigures} onClose={closeHowTo} />
     </div>
   )
 }

@@ -180,6 +180,61 @@
   margin-bottom: 6px;
 }
 
+/* How-to pictures. Games draw inline SVG with these classes so every picture
+   follows the theme and looks like the others. See README "How-to pictures". */
+.howto-figs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.howto-fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.howto-fig-art {
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+.howto-fig figcaption {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+.hf {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+/* Cells */
+.hf-cell { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1; }
+.hf-cell-soft { fill: var(--surface-3); stroke: var(--line-strong); stroke-width: 1; }
+.hf-cell-hi { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.hf-cell-on { fill: var(--accent); stroke: var(--accent); stroke-width: 1; }
+.hf-cell-ink { fill: var(--ink); stroke: var(--ink); stroke-width: 1; }
+.hf-cell-bad { fill: var(--danger-soft); stroke: var(--danger); stroke-width: 1.5; }
+/* Lines: grid frames, drawn paths, arrows, dashed outlines */
+.hf-frame { fill: none; stroke: var(--ink); stroke-width: 2; }
+.hf-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.hf-line-accent { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.hf-line-soft { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hf-dash { stroke-dasharray: 4 4; }
+.hf-dot { fill: var(--ink-3); }
+/* Text. Anchored in the middle of its x,y. Keep font-size at 11 or more in a 320-wide viewBox. */
+.hf-text { fill: var(--ink); font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.hf-text-soft { fill: var(--ink-2); font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.hf-text-accent { fill: var(--accent); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.hf-text-on { fill: var(--accent-ink); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.hf-text-bad { fill: var(--danger); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.hf-text-ok { fill: var(--ok); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+/* Right and wrong marks (a tick, a cross) */
+.hf-ok { fill: none; stroke: var(--ok); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.hf-bad { fill: none; stroke: var(--danger); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Square grid */
 .sqgrid-fit {
   flex: 1;

@@ -50,6 +50,14 @@ export interface GameProps {
   onFinish: (result: GameResult) => void
 }
 
+/** One picture in the how-to sheet: a small worked example with a line under it. */
+export interface HowToFigure {
+  /** Inline SVG, drawn with the shared .hf-* classes from ui.css so it follows the theme. */
+  Figure: FunctionComponent
+  /** One short sentence saying what the picture shows. */
+  caption: string
+}
+
 export interface GameModule {
   /** Must equal the folder name under src/games/. Lowercase, a-z0-9 and dashes. */
   id: string
@@ -60,5 +68,7 @@ export interface GameModule {
   description: string
   /** A few short lines, plain text. Separate paragraphs with a blank line. */
   howTo: string
+  /** Optional pictures shown above the howTo text, in order. One rule per picture. */
+  howToFigures?: HowToFigure[]
   Component: FunctionComponent<GameProps>
 }
