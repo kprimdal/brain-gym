@@ -11,6 +11,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'script',
+      // .json, not .webmanifest: the artifact store serves .webmanifest as octet-stream.
+      manifestFilename: 'manifest.json',
       manifest: {
         name: 'Holding Pattern',
         short_name: 'Holding',
@@ -29,7 +31,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,ico,json}'],
+        // Everything a game ships must be precached, or it is missing offline.
+        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,ico,json,txt,woff2}'],
+        maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
