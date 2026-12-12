@@ -1,0 +1,199 @@
+.wl {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px 12px;
+  gap: 8px;
+}
+.wl-wait {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-2);
+}
+.wl-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: var(--cat-color, var(--accent));
+  animation: wl-spin 0.9s linear infinite;
+}
+@keyframes wl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wl-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.wl-dots {
+  display: flex;
+  gap: 6px;
+}
+.wl-dot {
+  width: 22px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-3);
+}
+.wl-dot.is-here {
+  background: var(--ink-3);
+}
+.wl-dot.is-solved {
+  background: var(--cat-color, var(--accent));
+}
+.wl-dot.is-shown {
+  background: var(--line-strong);
+}
+
+/* The ladder: start and steps scroll inside, the end word stays put below. */
+.wl-board {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.wl-list {
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  scrollbar-width: none;
+}
+.wl-list::-webkit-scrollbar {
+  display: none;
+}
+.wl-gap {
+  flex: none;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wl-gap-line {
+  width: 2px;
+  height: 100%;
+  background: repeating-linear-gradient(to bottom, var(--line-strong) 0 3px, transparent 3px 6px);
+  opacity: 0.6;
+}
+.wl-rung {
+  flex: none;
+  display: flex;
+  gap: 5px;
+}
+.wl-cell {
+  width: 40px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-family: var(--font-num);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.wl-cell.is-changed {
+  background: color-mix(in srgb, var(--cat-color) 16%, var(--surface));
+  border-color: color-mix(in srgb, var(--cat-color) 45%, var(--line));
+}
+.wl-rung.is-start .wl-cell,
+.wl-rung.is-end .wl-cell {
+  background: var(--surface-2);
+  border-color: transparent;
+}
+.wl-rung.is-end .wl-cell.is-changed {
+  background: color-mix(in srgb, var(--cat-color) 22%, var(--surface-2));
+}
+.wl-rung.is-active .wl-cell {
+  width: 48px;
+  height: 48px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  border-color: var(--line-strong);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.wl-rung.is-active .wl-cell.is-sel {
+  background: var(--cat-color, var(--accent));
+  border-color: var(--cat-color, var(--accent));
+  color: var(--bg);
+}
+.wl-rung.is-shaking {
+  animation: wl-shake 320ms ease;
+}
+@keyframes wl-shake {
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-rung.is-shaking { animation: none; }
+}
+
+.wl-msg {
+  flex: none;
+  min-height: 1.35em;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+.wl-msg.is-bad {
+  color: var(--danger);
+}
+.wl-tools {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.wl-tools .btn svg {
+  width: 18px;
+  height: 18px;
+}
+.wl-pad {
+  flex: none;
+  gap: 4px;
+}
+.wl-pad .pad-key {
+  min-height: 46px;
+  font-family: var(--font);
+  font-size: 1.1rem;
+  font-weight: 550;
+}
+.wl-done {
+  flex: none;
+  padding: 4px 0 8px;
+}
+@media (max-height: 700px) {
+  .wl-cell { height: 34px; width: 36px; font-size: 1.1rem; }
+  .wl-rung.is-active .wl-cell { width: 46px; height: 46px; }
+  .wl-pad .pad-key { min-height: 44px; }
+  .wl-list { gap: 4px; }
+}

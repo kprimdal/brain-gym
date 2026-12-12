@@ -1,0 +1,167 @@
+.ag {
+  --ag-tile: 52px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px 14px;
+  gap: 10px;
+}
+.ag-wait {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-2);
+}
+.ag-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: var(--cat-color, var(--accent));
+  animation: ag-spin 0.9s linear infinite;
+}
+@keyframes ag-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ag-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ag-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.ag-progress span {
+  display: block;
+  height: 100%;
+  background: var(--cat-color, var(--accent));
+  transform-origin: left center;
+  transition: transform 100ms linear;
+}
+.ag-counts {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.ag-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* The answer: one row of slots that shrinks to fit eight letters on a small phone. */
+.ag-slots {
+  display: flex;
+  gap: 6px;
+}
+.ag-slot {
+  width: min(44px, calc((100vw - 28px - (var(--n) - 1) * 6px) / var(--n)));
+  max-width: 44px;
+  aspect-ratio: 1 / 1.1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid var(--line-strong);
+  font-family: var(--font-num);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: border-color 120ms, color 120ms;
+}
+.ag-slots.is-ok .ag-slot {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.ag-slots.is-bad .ag-slot {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.ag-slots.is-bad {
+  animation: ag-shake 320ms ease;
+}
+.ag-slots.is-skip .ag-slot {
+  color: var(--ink-3);
+}
+@keyframes ag-shake {
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-slots.is-bad { animation: none; }
+}
+.ag-msg {
+  min-height: 1.35em;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  text-align: center;
+}
+.ag-msg.is-bad {
+  color: var(--danger);
+}
+.ag-tiles {
+  display: grid;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 6px;
+}
+.ag-tile {
+  width: var(--ag-tile);
+  height: var(--ag-tile);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-family: var(--font-num);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: opacity 120ms, transform 80ms;
+}
+.ag-tile:active:not(:disabled) {
+  transform: scale(0.96);
+  background: var(--surface-2);
+}
+.ag-tile:disabled {
+  opacity: 0.25;
+  box-shadow: none;
+  cursor: default;
+}
+.ag-tools {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr 44px 1fr;
+  gap: 8px;
+}
+.ag-back svg {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 370px) {
+  .ag {
+    --ag-tile: 48px;
+  }
+}
