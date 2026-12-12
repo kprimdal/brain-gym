@@ -1,0 +1,205 @@
+.tn {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px 12px;
+  gap: 10px;
+}
+.tn-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tn-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.tn-progress span {
+  display: block;
+  height: 100%;
+  background: var(--cat-color, var(--accent));
+  transform-origin: left center;
+  transition: transform 200ms linear;
+}
+.tn-counts {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.tn-top {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.tn-target {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color 150ms;
+}
+.tn-target.is-exact {
+  border-color: var(--ok);
+}
+.tn-target.is-miss {
+  border-color: var(--line-strong);
+}
+.tn-target-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.tn-target-value {
+  font-family: var(--font-num);
+  font-size: clamp(2.4rem, 13vw, 3.4rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--cat-color, var(--ink));
+}
+.tn-steps {
+  flex: none;
+  min-height: 5.6em;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.tn-step {
+  font-size: 1.05rem;
+}
+.tn-step:last-child {
+  color: var(--ink);
+}
+.tn-steps-title,
+.tn-steps-hint {
+  font-family: var(--font);
+  font-size: 0.9rem;
+  color: var(--ink-3);
+  text-align: center;
+}
+.tn-play,
+.tn-outcome {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tn-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.tn-tile {
+  min-height: 60px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-num);
+  font-size: 1.6rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color 100ms,
+    border-color 100ms;
+}
+.tn-tile:active:not(:disabled) {
+  background: var(--surface-2);
+}
+.tn-tile.is-built {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+.tn-tile.is-selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.tn-tile.is-empty {
+  border-style: dashed;
+  border-color: var(--line);
+  background: transparent;
+  opacity: 0.6;
+}
+.tn-ops {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.tn-op {
+  min-height: 52px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-family: var(--font-num);
+  font-size: 1.6rem;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tn-op:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.tn-op.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.tn-message {
+  min-height: 1.3em;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--danger);
+}
+.tn-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.tn-verdict {
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 550;
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tn-verdict.is-exact {
+  color: var(--ok);
+}
+@media (max-height: 680px) {
+  .tn {
+    gap: 8px;
+  }
+  .tn-tile {
+    min-height: 52px;
+  }
+  .tn-op {
+    min-height: 48px;
+  }
+}
