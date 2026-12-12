@@ -1,0 +1,8 @@
+// Public hosting: a Cloudflare Worker that serves dist/ as static assets, nothing else.
+// Deploy with `npm run deploy` (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID).
+{
+  "name": "holding-pattern",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./dist" }
+}
